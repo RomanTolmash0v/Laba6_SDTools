@@ -7,13 +7,6 @@
 
 namespace {
 
-// ---------------------------------------------------------------------------
-// Единственное место, которое знает, как устроен ImageBMP студента 1.
-// Если у него методы называются иначе - правим только эти функции.
-// Ожидается, что getPixel/setPixel используют координаты с началом в левом
-// верхнем углу (x вправо, y вниз) и сами учитывают порядок строк bottom-up
-// и выравнивание строк до 4 байт.
-// ---------------------------------------------------------------------------
 struct Rgb {
     std::uint8_t r, g, b;
 };
@@ -32,18 +25,11 @@ void writePixel(ImageBMP& img, int x, int y, const Rgb& p) {
     img.setPixel(x, y, p.r, p.g, p.b);
 }
 
-// ---------------------------------------------------------------------------
-
-// Смешивание одного канала: alpha в диапазоне 0..255.
-// Целочисленная формула с округлением; при base == mark результат равен base
-// при любом alpha, поэтому "самого на себя" ничего не портит.
 std::uint8_t blendChannel(std::uint8_t base, std::uint8_t mark, int alpha) {
     int v = (mark * alpha + base * (255 - alpha) + 127) / 255;
     return static_cast<std::uint8_t>(v);
 }
 
-// Координаты левого верхнего угла водяного знака в системе основного
-// изображения. Могут быть отрицательными, если знак больше основного.
 void computeOrigin(WatermarkPosition pos, int bw, int bh, int mw, int mh,
                    int& x0, int& y0) {
     switch (pos) {
@@ -60,7 +46,7 @@ void computeOrigin(WatermarkPosition pos, int bw, int bh, int mw, int mh,
     }
 }
 
-}  // namespace
+}
 
 WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
                                                    const ImageBMP& mark,
@@ -79,9 +65,6 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
     if ((mw > bw || mh > bh) && options.oversize == OversizePolicy::Error) {
         return WatermarkStatus::MarkTooLarge;
     }
-
-    // Копируем пиксели знака заранее: так результат не зависит от того,
-    // что base и mark могут быть одним и тем же объектом.
     std::vector<Rgb> markPixels(static_cast<std::size_t>(mw) * mh);
     for (int y = 0; y < mh; ++y) {
         for (int x = 0; x < mw; ++x) {
@@ -92,12 +75,9 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
     int x0 = 0, y0 = 0;
     computeOrigin(options.position, bw, bh, mw, mh, x0, y0);
 
-    // Прозрачность 0..1 -> 0..255 (значения вне диапазона обрезаются).
     const double opacity = std::min(1.0, std::max(0.0, options.opacity));
     const int alpha = static_cast<int>(std::lround(opacity * 255.0));
 
-    // Пересечение прямоугольника знака с основным изображением,
-    // в координатах знака: [xs, xe) x [ys, ye).
     const int xs = std::max(0, -x0);
     const int xe = std::min(mw, bw - x0);
     const int ys = std::max(0, -y0);
