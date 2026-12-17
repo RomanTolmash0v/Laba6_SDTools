@@ -7,29 +7,40 @@
 
 namespace {
 
+// Пиксель внутри модуля.
 struct Rgb {
     std::uint8_t r, g, b;
 };
 
-int imageWidth(const ImageBMP& img)  { return img.getWidth(); }
-int imageHeight(const ImageBMP& img) { return img.getHeight(); }
-int imageBpp(const ImageBMP& img)    { return img.getBitsPerPixel(); }
+// Доступ к ImageBMP собран в этих пяти функциях:
+// при смене интерфейса ImageBMP править нужно только их.
+// Координаты считаются от левого верхнего угла (x вправо, y вниз).
+int imageWidth(const ImageBMP& img)  { return static_cast<int>(img.width()); }
+int imageHeight(const ImageBMP& img) { return static_cast<int>(img.height()); }
+int imageBpp(const ImageBMP& img)    { return static_cast<int>(img.bit_depth()); }
 
 Rgb readPixel(const ImageBMP& img, int x, int y) {
-    Rgb p;
-    img.getPixel(x, y, p.r, p.g, p.b);
-    return p;
+    const Pixel& p = img.at(static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y));
+    return Rgb{p.r, p.g, p.b};
 }
 
-void writePixel(ImageBMP& img, int x, int y, const Rgb& p) {
-    img.setPixel(x, y, p.r, p.g, p.b);
+void writePixel(ImageBMP& img, int x, int y, const Rgb& c) {
+    Pixel& p = img.at(static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y));
+    p.r = c.r;
+    p.g = c.g;
+    p.b = c.b;
 }
 
+// Смешивает один канал; alpha от 0 до 255 (255 - берём знак целиком).
+// Целочисленно, с округлением. При base == mark результат равен base.
 std::uint8_t blendChannel(std::uint8_t base, std::uint8_t mark, int alpha) {
     int v = (mark * alpha + base * (255 - alpha) + 127) / 255;
     return static_cast<std::uint8_t>(v);
 }
 
+// Считает положение левого верхнего угла знака в координатах основного
+// изображения. Значения могут быть отрицательными, если знак больше основного.
+// При нечётной разности размеров в центре лишний пиксель остаётся справа/снизу.
 void computeOrigin(WatermarkPosition pos, int bw, int bh, int mw, int mh,
                    int& x0, int& y0) {
     switch (pos) {
@@ -56,6 +67,7 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
     const int mw = imageWidth(mark);
     const int mh = imageHeight(mark);
 
+    // Проверки входных данных.
     if (bw <= 0 || bh <= 0 || mw <= 0 || mh <= 0) {
         return WatermarkStatus::EmptyImage;
     }
@@ -65,6 +77,9 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
     if ((mw > bw || mh > bh) && options.oversize == OversizePolicy::Error) {
         return WatermarkStatus::MarkTooLarge;
     }
+
+    // Копия пикселей знака: результат не зависит от того,
+    // что base и mark могут быть одним объектом.
     std::vector<Rgb> markPixels(static_cast<std::size_t>(mw) * mh);
     for (int y = 0; y < mh; ++y) {
         for (int x = 0; x < mw; ++x) {
@@ -72,17 +87,22 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
         }
     }
 
+    // Положение знака на основном изображении.
     int x0 = 0, y0 = 0;
     computeOrigin(options.position, bw, bh, mw, mh, x0, y0);
 
+    // Непрозрачность 0..1 переводим в alpha 0..255.
     const double opacity = std::min(1.0, std::max(0.0, options.opacity));
     const int alpha = static_cast<int>(std::lround(opacity * 255.0));
 
+    // Пересечение знака с основным изображением в координатах знака:
+    // столбцы [xs, xe), строки [ys, ye). Если знак меньше основного - весь знак.
     const int xs = std::max(0, -x0);
     const int xe = std::min(mw, bw - x0);
     const int ys = std::max(0, -y0);
     const int ye = std::min(mh, bh - y0);
 
+    // Смешиваем каждый канал пикселя знака и основного изображения.
     for (int my = ys; my < ye; ++my) {
         for (int mx = xs; mx < xe; ++mx) {
             const int bx = x0 + mx;
@@ -100,6 +120,7 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
     return WatermarkStatus::Ok;
 }
 
+// Тексты ошибок для пользователя.
 const char* WatermarkProcessor::statusMessage(WatermarkStatus status) {
     switch (status) {
         case WatermarkStatus::Ok:
