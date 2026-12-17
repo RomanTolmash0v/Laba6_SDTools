@@ -7,23 +7,46 @@
 
 namespace {
 
-// Пиксель внутри модуля.
+/// Пиксель внутри модуля.
 struct Rgb {
     std::uint8_t r, g, b;
 };
 
-// Доступ к ImageBMP собран в этих пяти функциях:
-// при смене интерфейса ImageBMP править нужно только их.
-// Координаты считаются от левого верхнего угла (x вправо, y вниз).
+/*
+ * Доступ к ImageBMP собран в пяти функциях ниже (imageWidth, imageHeight,
+ * imageBpp, readPixel, writePixel): при смене интерфейса ImageBMP править
+ * нужно только их. Координаты считаются от левого верхнего угла
+ * (x вправо, y вниз).
+ */
+
+/// Ширина изображения в пикселях.
 int imageWidth(const ImageBMP& img)  { return static_cast<int>(img.width()); }
+
+/// Высота изображения в пикселях.
 int imageHeight(const ImageBMP& img) { return static_cast<int>(img.height()); }
+
+/// Глубина цвета изображения в битах на пиксель.
 int imageBpp(const ImageBMP& img)    { return static_cast<int>(img.bit_depth()); }
 
+/**
+ * @brief Читает пиксель изображения.
+ * @param img Изображение.
+ * @param x Столбец.
+ * @param y Строка.
+ * @return Значение пикселя.
+ */
 Rgb readPixel(const ImageBMP& img, int x, int y) {
     const Pixel& p = img.at(static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y));
     return Rgb{p.r, p.g, p.b};
 }
 
+/**
+ * @brief Записывает пиксель в изображение.
+ * @param img Изображение.
+ * @param x Столбец.
+ * @param y Строка.
+ * @param c Новое значение пикселя.
+ */
 void writePixel(ImageBMP& img, int x, int y, const Rgb& c) {
     Pixel& p = img.at(static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y));
     p.r = c.r;
@@ -31,16 +54,35 @@ void writePixel(ImageBMP& img, int x, int y, const Rgb& c) {
     p.b = c.b;
 }
 
-// Смешивает один канал; alpha от 0 до 255 (255 - берём знак целиком).
-// Целочисленно, с округлением. При base == mark результат равен base.
+/**
+ * @brief Смешивает один цветовой канал основного изображения и знака.
+ * @param base Значение канала основного изображения.
+ * @param mark Значение канала знака.
+ * @param alpha Вес знака от 0 до 255 (255 - берётся только знак).
+ * @return Результат смешивания.
+ *
+ * Расчёт целочисленный, с округлением до ближайшего. При @p base == @p mark
+ * результат равен @p base при любом @p alpha.
+ */
 std::uint8_t blendChannel(std::uint8_t base, std::uint8_t mark, int alpha) {
     int v = (mark * alpha + base * (255 - alpha) + 127) / 255;
     return static_cast<std::uint8_t>(v);
 }
 
-// Считает положение левого верхнего угла знака в координатах основного
-// изображения. Значения могут быть отрицательными, если знак больше основного.
-// При нечётной разности размеров в центре лишний пиксель остаётся справа/снизу.
+/**
+ * @brief Вычисляет положение левого верхнего угла знака на основном изображении.
+ * @param pos Выбранное положение.
+ * @param bw Ширина основного изображения.
+ * @param bh Высота основного изображения.
+ * @param mw Ширина знака.
+ * @param mh Высота знака.
+ * @param[out] x0 Столбец левого верхнего угла знака.
+ * @param[out] y0 Строка левого верхнего угла знака.
+ *
+ * Если знак больше основного изображения, @p x0 или @p y0 отрицательны.
+ * При нечётной разности размеров в центре лишний пиксель остаётся
+ * справа и снизу.
+ */
 void computeOrigin(WatermarkPosition pos, int bw, int bh, int mw, int mh,
                    int& x0, int& y0) {
     switch (pos) {
@@ -120,7 +162,6 @@ WatermarkStatus WatermarkProcessor::applyWatermark(ImageBMP& base,
     return WatermarkStatus::Ok;
 }
 
-// Тексты ошибок для пользователя.
 const char* WatermarkProcessor::statusMessage(WatermarkStatus status) {
     switch (status) {
         case WatermarkStatus::Ok:
