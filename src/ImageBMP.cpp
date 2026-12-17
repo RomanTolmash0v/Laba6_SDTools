@@ -441,3 +441,35 @@ const Pixel& ImageBMP::at(
 
     return pixels_[static_cast<std::size_t>(y) * width_ + x];
 }
+
+// Получение ширины изображения
+std::uint32_t ImageBMP::getWidth() const noexcept {
+    return width_;
+}
+
+// Получение высоты изображения
+std::uint32_t ImageBMP::getHeight() const noexcept {
+    return height_;
+}
+
+// Получение глубины цвета
+std::uint16_t ImageBMP::getBitsPerPixel() const noexcept {
+    return bit_depth_;
+}
+
+// Получение пикселя
+Pixel ImageBMP::getPixel(
+    std::uint32_t x,
+    std::uint32_t y
+) const {
+    return at(x, y);
+}
+
+// Изменение пикселя
+void ImageBMP::setPixel(
+    std::uint32_t x,
+    std::uint32_t y,
+    const Pixel& pixel
+) {
+    at(x, y) = pixel;
+}

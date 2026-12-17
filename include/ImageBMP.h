@@ -71,12 +71,16 @@ public:
      * @param filename Путь к создаваемому или заменяемому файлу.
      *
      * Перед сохранением строка пикселей форматируется с выравниванием по
-     * границе 4 байта. Padding-заполняется нулевыми байтами.
+     * границе 4 байта. Padding заполняется нулевыми байтами.
      *
      * @throws std::runtime_error Если изображение пустое, файл нельзя открыть
      *         или запись не может быть завершена.
      */
     void save(const std::string& filename) const;
+
+    // --------------------------------------------------
+    // Основной интерфейс ImageBMP
+    // --------------------------------------------------
 
     /// Возвращает ширину изображения в пикселях.
     std::uint32_t width() const noexcept { return width_; }
@@ -85,10 +89,9 @@ public:
     std::uint32_t height() const noexcept { return height_; }
 
     /**
-     * @brief Возвращает битовую глубину загруженного или создаваемого
-     *        изображения.
+     * @brief Возвращает битовую глубину изображения.
      *
-     * Для `ImageBMP` это всегда значение `24`.
+     * Для ImageBMP это всегда значение 24.
      */
     std::uint16_t bit_depth() const noexcept { return bit_depth_; }
 
@@ -101,7 +104,7 @@ public:
      * @param y Вертикальная координата пикселя, начиная с нуля.
      * @return Ссылка на пиксель в формате RGB.
      *
-     * @throws std::out_of_range Если `x >= width()` или `y >= height()`.
+     * @throws std::out_of_range Если координаты выходят за границы изображения.
      */
     Pixel& at(std::uint32_t x, std::uint32_t y);
 
@@ -111,9 +114,52 @@ public:
      * @param y Вертикальная координата пикселя, начиная с нуля.
      * @return Константная ссылка на пиксель в формате RGB.
      *
-     * @throws std::out_of_range Если `x >= width()` или `y >= height()`.
+     * @throws std::out_of_range Если координаты выходят за границы изображения.
      */
     const Pixel& at(std::uint32_t x, std::uint32_t y) const;
+
+    // --------------------------------------------------
+    // Совместимый интерфейс для второго студента
+    // --------------------------------------------------
+
+    /// Возвращает ширину изображения.
+    std::uint32_t getWidth() const noexcept {
+        return width();
+    }
+
+    /// Возвращает высоту изображения.
+    std::uint32_t getHeight() const noexcept {
+        return height();
+    }
+
+    /// Возвращает глубину цвета в битах на пиксель.
+    std::uint16_t getBitsPerPixel() const noexcept {
+        return bit_depth();
+    }
+
+    /**
+     * @brief Возвращает пиксель по координатам.
+     * @param x Горизонтальная координата.
+     * @param y Вертикальная координата.
+     * @return Копия пикселя в формате RGB.
+     *
+     * @throws std::out_of_range Если координаты выходят за границы изображения.
+     */
+    Pixel getPixel(std::uint32_t x, std::uint32_t y) const {
+        return at(x, y);
+    }
+
+    /**
+     * @brief Изменяет пиксель по координатам.
+     * @param x Горизонтальная координата.
+     * @param y Вертикальная координата.
+     * @param pixel Новый цвет пикселя.
+     *
+     * @throws std::out_of_range Если координаты выходят за границы изображения.
+     */
+    void setPixel(std::uint32_t x, std::uint32_t y, const Pixel& pixel) {
+        at(x, y) = pixel;
+    }
 
 private:
     std::uint32_t width_{};
