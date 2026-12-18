@@ -26,3 +26,16 @@ add_executable(watermark_tests tests/WatermarkTests.cpp)
 target_link_libraries(watermark_tests PRIVATE watermark_lib)
 
 add_test(NAME WatermarkTests COMMAND watermark_tests)
+
+add_test(NAME RunExample COMMAND watermark
+    "${CMAKE_CURRENT_SOURCE_DIR}/examples/original.bmp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/examples/watermark.bmp"
+    "${CMAKE_CURRENT_BINARY_DIR}/example-result.bmp"
+)
+
+add_test(NAME CompareExample COMMAND ${CMAKE_COMMAND} -E compare_files
+    "${CMAKE_CURRENT_BINARY_DIR}/example-result.bmp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/examples/expected.bmp"
+)
+
+set_tests_properties(CompareExample PROPERTIES DEPENDS RunExample)
