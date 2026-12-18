@@ -21,3 +21,8 @@ add_executable(bmp_tests tests/ImageBMPTests.cpp)
 target_link_libraries(bmp_tests PRIVATE watermark_lib)
 
 add_test(NAME ImageBMPTests COMMAND bmp_tests)
+
+add_executable(watermark_tests tests/WatermarkTests.cpp)
+target_link_libraries(watermark_tests PRIVATE watermark_lib)
+
+add_test(NAME WatermarkTests COMMAND watermark_tests)
