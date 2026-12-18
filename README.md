@@ -1,8 +1,6 @@
 
 # Laba6_SDTools
 
-[![CI](https://github.com/RomanTolmash0v/Laba6_SDTools/actions/workflows/CICD.yml/badge.svg?branch=main)](https://github.com/RomanTolmash0v/Laba6_SDTools/actions/workflows/CICD.yml)
-
 Лабораторная работа №6 по инструментальным средствам разработки ПО.
 
 ## Описание
