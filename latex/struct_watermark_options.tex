@@ -1,0 +1,65 @@
+\doxysection{Watermark\+Options Struct Reference}
+\hypertarget{struct_watermark_options}{}\label{struct_watermark_options}\index{WatermarkOptions@{WatermarkOptions}}
+
+
+Настройки наложения водяного знака.  
+
+
+
+
+{\ttfamily \+\#include $<$Watermark\+Processor.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544b}{Watermark\+Position}} \doxymbox{\hyperlink{struct_watermark_options_a344f6dd0e671a60d4cf5b18dd123f5e6}{position}} = \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba9146bfc669fddc88db2c4d89297d0e9a}{Watermark\+Position::\+\+Bottom\+Right}}
+\begin{DoxyCompactList}\small\item\em Положение знака на основном изображении. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601c}{Oversize\+Policy}} \doxymbox{\hyperlink{struct_watermark_options_ab83614167bb7569b193f848165fcc5fc}{oversize}} = \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601cad388632d05e8826abe4b95de0b110529}{Oversize\+Policy::\+\+Crop}}
+\begin{DoxyCompactList}\small\item\em Поведение, если знак больше основного изображения. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{struct_watermark_options_a86d4e64d9830b787120b576d7fba55e3}{opacity}} = 0.\+5
+\begin{DoxyCompactList}\small\item\em Непрозрачность знака. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Настройки наложения водяного знака. 
+
+По умолчанию знак ставится в правый нижний угол, при слишком большом размере обрезается по пересечению и накладывается полностью непрозрачным. 
+
+\label{struct_watermark_options_doc-variable-members}
+\Hypertarget{struct_watermark_options_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_watermark_options_a86d4e64d9830b787120b576d7fba55e3}\index{WatermarkOptions@{WatermarkOptions}!opacity@{opacity}}
+\index{opacity@{opacity}!WatermarkOptions@{WatermarkOptions}}
+\doxysubsubsection{\texorpdfstring{opacity}{opacity}}
+{\footnotesize\ttfamily \label{struct_watermark_options_a86d4e64d9830b787120b576d7fba55e3} 
+double Watermark\+Options::\+opacity = 0.\+5}
+
+
+
+Непрозрачность знака. 
+
+0.\+0 -\/ знак не виден, 1.\+0 -\/ пиксели основного изображения полностью заменяются. Значения вне отрезка \+[0, 1] обрезаются до его границ. \Hypertarget{struct_watermark_options_ab83614167bb7569b193f848165fcc5fc}\index{WatermarkOptions@{WatermarkOptions}!oversize@{oversize}}
+\index{oversize@{oversize}!WatermarkOptions@{WatermarkOptions}}
+\doxysubsubsection{\texorpdfstring{oversize}{oversize}}
+{\footnotesize\ttfamily \label{struct_watermark_options_ab83614167bb7569b193f848165fcc5fc} 
+\doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601c}{Oversize\+Policy}} Watermark\+Options::\+oversize = \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601cad388632d05e8826abe4b95de0b110529}{Oversize\+Policy::\+\+Crop}}}
+
+
+
+Поведение, если знак больше основного изображения. 
+
+\Hypertarget{struct_watermark_options_a344f6dd0e671a60d4cf5b18dd123f5e6}\index{WatermarkOptions@{WatermarkOptions}!position@{position}}
+\index{position@{position}!WatermarkOptions@{WatermarkOptions}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily \label{struct_watermark_options_a344f6dd0e671a60d4cf5b18dd123f5e6} 
+\doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544b}{Watermark\+Position}} Watermark\+Options::\+position = \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba9146bfc669fddc88db2c4d89297d0e9a}{Watermark\+Position::\+\+Bottom\+Right}}}
+
+
+
+Положение знака на основном изображении. 
+
+
+
+The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{_watermark_processor_8h}{Watermark\+Processor.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,322 @@
+\doxysection{Image\+BMP Class Reference}
+\hypertarget{class_image_b_m_p}{}\label{class_image_b_m_p}\index{ImageBMP@{ImageBMP}}
+
+
+Контейнер для чтения, хранения и записи 24-\/битных BMP-\/изображений.  
+
+
+
+
+{\ttfamily \+\#include $<$Image\+BMP.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_image_b_m_p_aab5423904d76c3463bf5ac472560bd67}{Image\+BMP}} ()=default
+\begin{DoxyCompactList}\small\item\em Создаёт пустое изображение без пикселей. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_image_b_m_p_a542094be0e9eebdc2924888834107fde}{Image\+BMP}} (std::\+uint32\+\_\+t width, std::\+uint32\+\_\+t height, \doxymbox{\hyperlink{struct_pixel}{Pixel}} fill=\{\})
+\begin{DoxyCompactList}\small\item\em Создаёт изображение заданного размера и заполняет его одним цветом. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_image_b_m_p_abe04003b2e9e5413615e991e3c5c94a4}{load}} (const std::\+string \&filename)
+\begin{DoxyCompactList}\small\item\em Загружает несжатое 24-\/битное BMP-\/изображение из файла. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_image_b_m_p_ade5313495f53b21a9fb400234a4b0606}{save}} (const std::\+string \&filename) const
+\begin{DoxyCompactList}\small\item\em Сохраняет текущее изображение в несжатый 24-\/битный BMP-\/файл. \end{DoxyCompactList}\item 
+std::\+uint32\+\_\+t \doxymbox{\hyperlink{class_image_b_m_p_a0e4ee2f3aa192cd9c76cfef8b25cf02a}{width}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Возвращает ширину изображения в пикселях. \end{DoxyCompactList}\item 
+std::\+uint32\+\_\+t \doxymbox{\hyperlink{class_image_b_m_p_aa873537c4c93c3e4e526a1cee18f8505}{height}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Возвращает высоту изображения в пикселях. \end{DoxyCompactList}\item 
+std::\+uint16\+\_\+t \doxymbox{\hyperlink{class_image_b_m_p_a2ad7b6fb0b825e289c81614b3d37c4b8}{bit\+\_\+depth}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Возвращает битовую глубину изображения. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_image_b_m_p_a3dcf6bda4f22f878255ed2e672380d3b}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Проверяет, не содержит ли изображение пикселей. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_pixel}{Pixel}} \& \doxymbox{\hyperlink{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a}{at}} (std::\+uint32\+\_\+t x, std::\+uint32\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Возвращает ссылку на пиксель для чтения или изменения. \end{DoxyCompactList}\item 
+const \doxymbox{\hyperlink{struct_pixel}{Pixel}} \& \doxymbox{\hyperlink{class_image_b_m_p_ad0a19a2b5f4bf51d36582c24fd2a60d8}{at}} (std::\+uint32\+\_\+t x, std::\+uint32\+\_\+t y) const
+\begin{DoxyCompactList}\small\item\em Возвращает константную ссылку на пиксель. \end{DoxyCompactList}\item 
+std::\+uint32\+\_\+t \doxymbox{\hyperlink{class_image_b_m_p_a564b30f11f3d2b028cdb99af3a925d37}{get\+Width}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Возвращает ширину изображения. \end{DoxyCompactList}\item 
+std::\+uint32\+\_\+t \doxymbox{\hyperlink{class_image_b_m_p_a39bfe9bb8827b2f74fd3740ce8251441}{get\+Height}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Возвращает высоту изображения. \end{DoxyCompactList}\item 
+std::\+uint16\+\_\+t \doxymbox{\hyperlink{class_image_b_m_p_a223cb10f781b165ce997e6e2112e5bca}{get\+Bits\+Per\+Pixel}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Возвращает глубину цвета в битах на пиксель. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_pixel}{Pixel}} \doxymbox{\hyperlink{class_image_b_m_p_abc503b146922d26104dbdbed9302bdee}{get\+Pixel}} (std::\+uint32\+\_\+t x, std::\+uint32\+\_\+t y) const
+\begin{DoxyCompactList}\small\item\em Возвращает пиксель по координатам. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_image_b_m_p_a98c2e163a13861a1b2e6cf7c3f99f447}{set\+Pixel}} (std::\+uint32\+\_\+t x, std::\+uint32\+\_\+t y, const \doxymbox{\hyperlink{struct_pixel}{Pixel}} \&pixel)
+\begin{DoxyCompactList}\small\item\em Изменяет пиксель по координатам. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Контейнер для чтения, хранения и записи 24-\/битных BMP-\/изображений. 
+
+Координаты пикселей отсчитываются от левого верхнего угла: {\ttfamily at(0, 0)} обращается к верхнему левому пикселю. Для хранения и обработки используется RGB-\/представление независимо от порядка строк в BMP-\/файле.
+
+Класс поддерживает только несжатые 24-\/битные BMP-\/файлы ({\ttfamily BI\+\_\+\+RGB}). При загрузке поддерживаются стандартные bottom-\/up-\/изображения и top-\/down изображения с отрицательной высотой в заголовке BMP.
+
+Если операция чтения или записи завершается ошибкой, объект может выбросить {\ttfamily std::\+runtime\+\_\+error}, {\ttfamily std::\+invalid\+\_\+argument}, {\ttfamily std::\+length\+\_\+error} или {\ttfamily std::\+out\+\_\+of\+\_\+range}. 
+
+\label{class_image_b_m_p_doc-constructors}
+\Hypertarget{class_image_b_m_p_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_image_b_m_p_aab5423904d76c3463bf5ac472560bd67}\index{ImageBMP@{ImageBMP}!ImageBMP@{ImageBMP}}
+\index{ImageBMP@{ImageBMP}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{ImageBMP()}{ImageBMP()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_aab5423904d76c3463bf5ac472560bd67} 
+Image\+BMP::\+\+Image\+BMP (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Создаёт пустое изображение без пикселей. 
+
+\Hypertarget{class_image_b_m_p_a542094be0e9eebdc2924888834107fde}\index{ImageBMP@{ImageBMP}!ImageBMP@{ImageBMP}}
+\index{ImageBMP@{ImageBMP}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{ImageBMP()}{ImageBMP()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a542094be0e9eebdc2924888834107fde} 
+Image\+BMP::\+\+Image\+BMP (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{width}{, }\item[{std::\+uint32\+\_\+t}]{height}{, }\item[{\doxymbox{\hyperlink{struct_pixel}{Pixel}}}]{fill}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})}
+
+
+
+Создаёт изображение заданного размера и заполняет его одним цветом. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & Ширина изображения в пикселях. Должна быть положительной. \\
+\hline
+{\em height} & Высота изображения в пикселях. Должна быть положительной. \\
+\hline
+{\em fill} & Цвет, которым будет заполнено всё изображение.\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & Если ширина или высота равны нулю либо превышают допустимый диапазон. \\
+\hline
+{\em std::\+length\+\_\+error} & Если объём памяти для пикселей слишком велик. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{class_image_b_m_p_doc-func-members}
+\Hypertarget{class_image_b_m_p_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a}\index{ImageBMP@{ImageBMP}!at@{at}}
+\index{at@{at}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a} 
+\doxymbox{\hyperlink{struct_pixel}{Pixel}} \& Image\+BMP::\+at (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{x}{, }\item[{std::\+uint32\+\_\+t}]{y}{}\end{DoxyParamCaption})}
+
+
+
+Возвращает ссылку на пиксель для чтения или изменения. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Горизонтальная координата пикселя, начиная с нуля. \\
+\hline
+{\em y} & Вертикальная координата пикселя, начиная с нуля. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Ссылка на пиксель в формате RGB.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+out\+\_\+of\+\_\+range} & Если координаты выходят за границы изображения. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_image_b_m_p_ad0a19a2b5f4bf51d36582c24fd2a60d8}\index{ImageBMP@{ImageBMP}!at@{at}}
+\index{at@{at}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_ad0a19a2b5f4bf51d36582c24fd2a60d8} 
+const \doxymbox{\hyperlink{struct_pixel}{Pixel}} \& Image\+BMP::\+at (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{x}{, }\item[{std::\+uint32\+\_\+t}]{y}{}\end{DoxyParamCaption}) const}
+
+
+
+Возвращает константную ссылку на пиксель. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Горизонтальная координата пикселя, начиная с нуля. \\
+\hline
+{\em y} & Вертикальная координата пикселя, начиная с нуля. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Константная ссылка на пиксель в формате RGB.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+out\+\_\+of\+\_\+range} & Если координаты выходят за границы изображения. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_image_b_m_p_a2ad7b6fb0b825e289c81614b3d37c4b8}\index{ImageBMP@{ImageBMP}!bit\_depth@{bit\_depth}}
+\index{bit\_depth@{bit\_depth}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{bit\_depth()}{bit\_depth()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a2ad7b6fb0b825e289c81614b3d37c4b8} 
+std::\+uint16\+\_\+t Image\+BMP::\+bit\+\_\+depth (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Возвращает битовую глубину изображения. 
+
+Для \doxylink{class_image_b_m_p}{Image\+BMP} это всегда значение 24. \Hypertarget{class_image_b_m_p_a3dcf6bda4f22f878255ed2e672380d3b}\index{ImageBMP@{ImageBMP}!empty@{empty}}
+\index{empty@{empty}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a3dcf6bda4f22f878255ed2e672380d3b} 
+bool Image\+BMP::\+empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Проверяет, не содержит ли изображение пикселей. 
+
+\Hypertarget{class_image_b_m_p_a223cb10f781b165ce997e6e2112e5bca}\index{ImageBMP@{ImageBMP}!getBitsPerPixel@{getBitsPerPixel}}
+\index{getBitsPerPixel@{getBitsPerPixel}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{getBitsPerPixel()}{getBitsPerPixel()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a223cb10f781b165ce997e6e2112e5bca} 
+std::\+uint16\+\_\+t Image\+BMP::\+get\+Bits\+Per\+Pixel (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Возвращает глубину цвета в битах на пиксель. 
+
+\Hypertarget{class_image_b_m_p_a39bfe9bb8827b2f74fd3740ce8251441}\index{ImageBMP@{ImageBMP}!getHeight@{getHeight}}
+\index{getHeight@{getHeight}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{getHeight()}{getHeight()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a39bfe9bb8827b2f74fd3740ce8251441} 
+std::\+uint32\+\_\+t Image\+BMP::\+get\+Height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Возвращает высоту изображения. 
+
+\Hypertarget{class_image_b_m_p_abc503b146922d26104dbdbed9302bdee}\index{ImageBMP@{ImageBMP}!getPixel@{getPixel}}
+\index{getPixel@{getPixel}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{getPixel()}{getPixel()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_abc503b146922d26104dbdbed9302bdee} 
+\doxymbox{\hyperlink{struct_pixel}{Pixel}} Image\+BMP::\+get\+Pixel (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{x}{, }\item[{std::\+uint32\+\_\+t}]{y}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Возвращает пиксель по координатам. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Горизонтальная координата. \\
+\hline
+{\em y} & Вертикальная координата. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Копия пикселя в формате RGB.
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+out\+\_\+of\+\_\+range} & Если координаты выходят за границы изображения. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_image_b_m_p_a564b30f11f3d2b028cdb99af3a925d37}\index{ImageBMP@{ImageBMP}!getWidth@{getWidth}}
+\index{getWidth@{getWidth}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{getWidth()}{getWidth()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a564b30f11f3d2b028cdb99af3a925d37} 
+std::\+uint32\+\_\+t Image\+BMP::\+get\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Возвращает ширину изображения. 
+
+\Hypertarget{class_image_b_m_p_aa873537c4c93c3e4e526a1cee18f8505}\index{ImageBMP@{ImageBMP}!height@{height}}
+\index{height@{height}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{height()}{height()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_aa873537c4c93c3e4e526a1cee18f8505} 
+std::\+uint32\+\_\+t Image\+BMP::\+height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Возвращает высоту изображения в пикселях. 
+
+\Hypertarget{class_image_b_m_p_abe04003b2e9e5413615e991e3c5c94a4}\index{ImageBMP@{ImageBMP}!load@{load}}
+\index{load@{load}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_abe04003b2e9e5413615e991e3c5c94a4} 
+void Image\+BMP::\+load (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Загружает несжатое 24-\/битное BMP-\/изображение из файла. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Путь к BMP-\/файлу.\\
+\hline
+\end{DoxyParams}
+Состояние объекта обновляется только после успешного чтения и проверки всего файла. Расширенный BMP-\/заголовок допускается, но его значение {\ttfamily bf\+Off\+Bits} должно указывать на массив пикселей внутри файла.
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+runtime\+\_\+error} & Если файл невозможно открыть, он повреждён, усечён или имеет неподдерживаемый формат. \\
+\hline
+{\em std::\+invalid\+\_\+argument} & Если заголовок содержит недопустимые размеры или параметры изображения. \\
+\hline
+{\em std::\+length\+\_\+error} & Если объём памяти для загруженного изображения слишком велик. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_image_b_m_p_ade5313495f53b21a9fb400234a4b0606}\index{ImageBMP@{ImageBMP}!save@{save}}
+\index{save@{save}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{save()}{save()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_ade5313495f53b21a9fb400234a4b0606} 
+void Image\+BMP::\+save (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{filename}{}\end{DoxyParamCaption}) const}
+
+
+
+Сохраняет текущее изображение в несжатый 24-\/битный BMP-\/файл. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Путь к создаваемому или заменяемому файлу.\\
+\hline
+\end{DoxyParams}
+Перед сохранением строка пикселей форматируется с выравниванием по границе 4 байта. Padding заполняется нулевыми байтами.
+
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+runtime\+\_\+error} & Если изображение пустое, файл нельзя открыть или запись не может быть завершена. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_image_b_m_p_a98c2e163a13861a1b2e6cf7c3f99f447}\index{ImageBMP@{ImageBMP}!setPixel@{setPixel}}
+\index{setPixel@{setPixel}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{setPixel()}{setPixel()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a98c2e163a13861a1b2e6cf7c3f99f447} 
+void Image\+BMP::\+set\+Pixel (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{x}{, }\item[{std::\+uint32\+\_\+t}]{y}{, }\item[{const \doxymbox{\hyperlink{struct_pixel}{Pixel}} \&}]{pixel}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Изменяет пиксель по координатам. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Горизонтальная координата. \\
+\hline
+{\em y} & Вертикальная координата. \\
+\hline
+{\em pixel} & Новый цвет пикселя.\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+out\+\_\+of\+\_\+range} & Если координаты выходят за границы изображения. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_image_b_m_p_a0e4ee2f3aa192cd9c76cfef8b25cf02a}\index{ImageBMP@{ImageBMP}!width@{width}}
+\index{width@{width}!ImageBMP@{ImageBMP}}
+\doxysubsubsection{\texorpdfstring{width()}{width()}}
+{\footnotesize\ttfamily \label{class_image_b_m_p_a0e4ee2f3aa192cd9c76cfef8b25cf02a} 
+std::\+uint32\+\_\+t Image\+BMP::\+width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Возвращает ширину изображения в пикселях. 
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{_image_b_m_p_8h}{Image\+BMP.\+h}}\item 
+src/\doxymbox{\hyperlink{_image_b_m_p_8cpp}{Image\+BMP.\+cpp}}\end{DoxyCompactItemize}

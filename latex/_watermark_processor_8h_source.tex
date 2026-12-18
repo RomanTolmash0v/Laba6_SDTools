@@ -1,0 +1,53 @@
+\doxysection{Watermark\+Processor.\+h}
+\hypertarget{_watermark_processor_8h_source}{}\label{_watermark_processor_8h_source}\index{include/WatermarkProcessor.h@{include/WatermarkProcessor.h}}
+\doxymbox{\hyperlink{_watermark_processor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_image_b_m_p_8h}{ImageBMP.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544b}{WatermarkPosition}}\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544bab32beb056fbfe36afbabc6c88c81ab36}{TopLeft}},\ \ \ \ \ \ }
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba1d85a557894c340c318493f33bfa8efb}{TopRight}},\ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba98e5a1c44509157ebcaf46c515c78875}{BottomLeft}},\ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba9146bfc669fddc88db2c4d89297d0e9a}{BottomRight}},\ \ }
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba4f1f6016fc9f3f2353c0cc7c67b292bd}{Center}}\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601c}{OversizePolicy}}\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601ca902b0d55fddef6f8d651fe1035b7d4bd}{Error}},\ \ }
+\DoxyCodeLine{00032\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601cad388632d05e8826abe4b95de0b110529}{Crop}}\ \ \ \ }
+\DoxyCodeLine{00033\ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{WatermarkStatus}}\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1aa60852f204ed8028c1c58808b746d115}{Ok}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1ae4776a6c658c67d47f493b349b74e1d0}{EmptyImage}},\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1ac82adc7582667b6bbc1e066757aad182}{UnsupportedFormat}},\ }
+\DoxyCodeLine{00042\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1a976ab441bb43948046c86866326fc06a}{MarkTooLarge}}\ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_watermark_options}{WatermarkOptions}}\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544b}{WatermarkPosition}}\ \doxymbox{\hyperlink{struct_watermark_options_a344f6dd0e671a60d4cf5b18dd123f5e6}{position}}\ =\ \doxymbox{\hyperlink{_watermark_processor_8h_a7c5f04c75e1dabd2cfab85f131f3544ba9146bfc669fddc88db2c4d89297d0e9a}{WatermarkPosition::BottomRight}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \ \ \ \ \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601c}{OversizePolicy}}\ \doxymbox{\hyperlink{struct_watermark_options_ab83614167bb7569b193f848165fcc5fc}{oversize}}\ =\ \doxymbox{\hyperlink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601cad388632d05e8826abe4b95de0b110529}{OversizePolicy::Crop}};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct_watermark_options_a86d4e64d9830b787120b576d7fba55e3}{opacity}}\ =\ 0.5;}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00072\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_watermark_processor}{WatermarkProcessor}}\ \{}
+\DoxyCodeLine{00073\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{WatermarkStatus}}\ \doxymbox{\hyperlink{class_watermark_processor_a7891e6848a728ad11b04693d99aa2fa2}{applyWatermark}}(\doxymbox{\hyperlink{class_image_b_m_p}{ImageBMP}}\&\ base,}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_image_b_m_p}{ImageBMP}}\&\ mark,}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_watermark_options}{WatermarkOptions}}\&\ options\ =\ \doxymbox{\hyperlink{struct_watermark_options}{WatermarkOptions}}());}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \doxymbox{\hyperlink{class_watermark_processor_a92b7fb00204dafb308aa2ee0fe165d1d}{statusMessage}}(\doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{WatermarkStatus}}\ status);}
+\DoxyCodeLine{00099\ \};}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00107\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{WatermarkStatus}}\ \doxymbox{\hyperlink{_watermark_processor_8h_aa34061a7ac15c70e290001df64f3dac9}{applyWatermark}}(\doxymbox{\hyperlink{class_image_b_m_p}{ImageBMP}}\&\ base,}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_image_b_m_p}{ImageBMP}}\&\ mark,}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_watermark_options}{WatermarkOptions}}\&\ options\ =\ \doxymbox{\hyperlink{struct_watermark_options}{WatermarkOptions}}())\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_watermark_processor_a7891e6848a728ad11b04693d99aa2fa2}{WatermarkProcessor::applyWatermark}}(base,\ mark,\ options);}
+\DoxyCodeLine{00111\ \}}
+
+\end{DoxyCode}

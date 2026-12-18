@@ -1,0 +1,77 @@
+\doxysection{Image\+BMP.\+h}
+\hypertarget{_image_b_m_p_8h_source}{}\label{_image_b_m_p_8h_source}\index{include/ImageBMP.h@{include/ImageBMP.h}}
+\doxymbox{\hyperlink{_image_b_m_p_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ include/ImageBMP.h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_pixel}{Pixel}}\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ std::uint8\_t\ \doxymbox{\hyperlink{struct_pixel_a36c5c7388be196dc3f8e0d3d5a3bedde}{r}}\{\};}
+\DoxyCodeLine{00015\ \ \ \ \ std::uint8\_t\ \doxymbox{\hyperlink{struct_pixel_a824fcaa89ff12defae28b5b64d2312cc}{g}}\{\};}
+\DoxyCodeLine{00016\ \ \ \ \ std::uint8\_t\ \doxymbox{\hyperlink{struct_pixel_ac1f0770667b0ec216c56fb9844a8b1be}{b}}\{\};}
+\DoxyCodeLine{00017\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_image_b_m_p_aab5423904d76c3463bf5ac472560bd67}{ImageBMP}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{class_image_b_m_p_aab5423904d76c3463bf5ac472560bd67}{ImageBMP}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{class_image_b_m_p_aab5423904d76c3463bf5ac472560bd67}{ImageBMP}}(std::uint32\_t\ \doxymbox{\hyperlink{class_image_b_m_p_a0e4ee2f3aa192cd9c76cfef8b25cf02a}{width}},\ std::uint32\_t\ \doxymbox{\hyperlink{class_image_b_m_p_aa873537c4c93c3e4e526a1cee18f8505}{height}},}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_pixel}{Pixel}}\ fill\ =\ \{\});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_image_b_m_p_abe04003b2e9e5413615e991e3c5c94a4}{load}}(\textcolor{keyword}{const}\ std::string\&\ filename);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_image_b_m_p_ade5313495f53b21a9fb400234a4b0606}{save}}(\textcolor{keyword}{const}\ std::string\&\ filename)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ Основной\ интерфейс\ ImageBMP}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00086\ \ \ \ \ std::uint32\_t\ \doxymbox{\hyperlink{class_image_b_m_p_a0e4ee2f3aa192cd9c76cfef8b25cf02a}{width}}()\ const\ noexcept\ \{\ \textcolor{keywordflow}{return}\ width\_;\ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00089\ \ \ \ \ std::uint32\_t\ \doxymbox{\hyperlink{class_image_b_m_p_aa873537c4c93c3e4e526a1cee18f8505}{height}}()\ const\ noexcept\ \{\ \textcolor{keywordflow}{return}\ height\_;\ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00096\ \ \ \ \ std::uint16\_t\ \doxymbox{\hyperlink{class_image_b_m_p_a2ad7b6fb0b825e289c81614b3d37c4b8}{bit\_depth}}()\ const\ noexcept\ \{\ \textcolor{keywordflow}{return}\ bit\_depth\_;\ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_image_b_m_p_a3dcf6bda4f22f878255ed2e672380d3b}{empty}}()\ const\ noexcept\ \{\ \textcolor{keywordflow}{return}\ pixels\_.empty();\ \}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00109\ \ \ \ \ \doxymbox{\hyperlink{struct_pixel}{Pixel}}\&\ \doxymbox{\hyperlink{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a}{at}}(std::uint32\_t\ x,\ std::uint32\_t\ y);}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_pixel}{Pixel}}\&\ \doxymbox{\hyperlink{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a}{at}}(std::uint32\_t\ x,\ std::uint32\_t\ y)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ Совместимый\ интерфейс\ для\ второго\ студента}}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00126\ \ \ \ \ std::uint32\_t\ \doxymbox{\hyperlink{class_image_b_m_p_a564b30f11f3d2b028cdb99af3a925d37}{getWidth}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_image_b_m_p_a0e4ee2f3aa192cd9c76cfef8b25cf02a}{width}}();}
+\DoxyCodeLine{00128\ \ \ \ \ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00131\ \ \ \ \ std::uint32\_t\ \doxymbox{\hyperlink{class_image_b_m_p_a39bfe9bb8827b2f74fd3740ce8251441}{getHeight}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_image_b_m_p_aa873537c4c93c3e4e526a1cee18f8505}{height}}();}
+\DoxyCodeLine{00133\ \ \ \ \ \}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00136\ \ \ \ \ std::uint16\_t\ \doxymbox{\hyperlink{class_image_b_m_p_a223cb10f781b165ce997e6e2112e5bca}{getBitsPerPixel}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_image_b_m_p_a2ad7b6fb0b825e289c81614b3d37c4b8}{bit\_depth}}();}
+\DoxyCodeLine{00138\ \ \ \ \ \}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00148\ \ \ \ \ \doxymbox{\hyperlink{struct_pixel}{Pixel}}\ \doxymbox{\hyperlink{class_image_b_m_p_abc503b146922d26104dbdbed9302bdee}{getPixel}}(std::uint32\_t\ x,\ std::uint32\_t\ y)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a}{at}}(x,\ y);}
+\DoxyCodeLine{00150\ \ \ \ \ \}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_image_b_m_p_a98c2e163a13861a1b2e6cf7c3f99f447}{setPixel}}(std::uint32\_t\ x,\ std::uint32\_t\ y,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_pixel}{Pixel}}\&\ pixel)\ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_image_b_m_p_a83c866ca69dada9b5efff51242035c6a}{at}}(x,\ y)\ =\ pixel;}
+\DoxyCodeLine{00162\ \ \ \ \ \}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00165\ \ \ \ \ std::uint32\_t\ width\_\{\};}
+\DoxyCodeLine{00166\ \ \ \ \ std::uint32\_t\ height\_\{\};}
+\DoxyCodeLine{00167\ \ \ \ \ std::uint16\_t\ bit\_depth\_\{24\};}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ std::vector<Pixel>\ pixels\_;}
+\DoxyCodeLine{00170\ \};}
+
+\end{DoxyCode}

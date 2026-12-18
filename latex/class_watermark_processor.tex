@@ -1,0 +1,79 @@
+\doxysection{Watermark\+Processor Class Reference}
+\hypertarget{class_watermark_processor}{}\label{class_watermark_processor}\index{WatermarkProcessor@{WatermarkProcessor}}
+
+
+Накладывает водяной знак на изображение.  
+
+
+
+
+{\ttfamily \+\#include $<$Watermark\+Processor.\+h$>$}
+
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{Watermark\+Status}} \doxymbox{\hyperlink{class_watermark_processor_a7891e6848a728ad11b04693d99aa2fa2}{apply\+Watermark}} (\doxymbox{\hyperlink{class_image_b_m_p}{Image\+BMP}} \&base, const \doxymbox{\hyperlink{class_image_b_m_p}{Image\+BMP}} \&mark, const \doxymbox{\hyperlink{struct_watermark_options}{Watermark\+Options}} \&options=\doxymbox{\hyperlink{struct_watermark_options}{Watermark\+Options}}())
+\begin{DoxyCompactList}\small\item\em Накладывает водяной знак на основное изображение. \end{DoxyCompactList}\item 
+static const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_watermark_processor_a92b7fb00204dafb308aa2ee0fe165d1d}{status\+Message}} (\doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{Watermark\+Status}} status)
+\begin{DoxyCompactList}\small\item\em Возвращает текст статуса для вывода пользователю. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Накладывает водяной знак на изображение. 
+
+Класс не хранит состояния, все методы статические. 
+
+\label{class_watermark_processor_doc-func-members}
+\Hypertarget{class_watermark_processor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_watermark_processor_a7891e6848a728ad11b04693d99aa2fa2}\index{WatermarkProcessor@{WatermarkProcessor}!applyWatermark@{applyWatermark}}
+\index{applyWatermark@{applyWatermark}!WatermarkProcessor@{WatermarkProcessor}}
+\doxysubsubsection{\texorpdfstring{applyWatermark()}{applyWatermark()}}
+{\footnotesize\ttfamily \label{class_watermark_processor_a7891e6848a728ad11b04693d99aa2fa2} 
+\doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{Watermark\+Status}} Watermark\+Processor::\+apply\+Watermark (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_image_b_m_p}{Image\+BMP}} \&}]{base}{, }\item[{const \doxymbox{\hyperlink{class_image_b_m_p}{Image\+BMP}} \&}]{mark}{, }\item[{const \doxymbox{\hyperlink{struct_watermark_options}{Watermark\+Options}} \&}]{options}{ = {\ttfamily \doxymbox{\hyperlink{struct_watermark_options}{Watermark\+Options}}()}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Накладывает водяной знак на основное изображение. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em base} & Основное изображение. Изменяется на месте, меняются только пиксели в области под знаком. \\
+\hline
+{\em mark} & Водяной знак. Не изменяется. \\
+\hline
+{\em options} & Положение, поведение для большого знака и непрозрачность. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily \doxylink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1aa60852f204ed8028c1c58808b746d115}{Watermark\+Status::\+\+Ok}} при успехе, иначе код ошибки.
+\end{DoxyReturn}
+Если знак больше основного изображения и выбрана политика {\ttfamily \doxylink{_watermark_processor_8h_ad476687576f7c92a8361da28ad07601cad388632d05e8826abe4b95de0b110529}{Oversize\+Policy::\+\+Crop}}, накладывается только пересечение областей. При ошибке {\ttfamily base} остаётся нетронутым. Объекты {\ttfamily base} и {\ttfamily mark} могут совпадать: наложение изображения на себя его не меняет.
+
+\begin{DoxyNote}{Note}
+Ошибки входных данных возвращаются статусом, а не исключением. 
+\end{DoxyNote}
+\Hypertarget{class_watermark_processor_a92b7fb00204dafb308aa2ee0fe165d1d}\index{WatermarkProcessor@{WatermarkProcessor}!statusMessage@{statusMessage}}
+\index{statusMessage@{statusMessage}!WatermarkProcessor@{WatermarkProcessor}}
+\doxysubsubsection{\texorpdfstring{statusMessage()}{statusMessage()}}
+{\footnotesize\ttfamily \label{class_watermark_processor_a92b7fb00204dafb308aa2ee0fe165d1d} 
+const char \texorpdfstring{$\ast$}{*} Watermark\+Processor::\+status\+Message (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{_watermark_processor_8h_a47996f28a90d17f9413502d0e2f708a1}{Watermark\+Status}}}]{status}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Возвращает текст статуса для вывода пользователю. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em status} & Код результата наложения. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Строка на русском языке. Освобождать её не нужно. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{_watermark_processor_8h}{Watermark\+Processor.\+h}}\item 
+src/\doxymbox{\hyperlink{_watermark_processor_8cpp}{Watermark\+Processor.\+cpp}}\end{DoxyCompactItemize}
