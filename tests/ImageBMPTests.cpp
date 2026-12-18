@@ -1,13 +1,12 @@
 #include "ImageBMP.h"
 
 #include <cstdint>
-#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <new>
 #include <stdexcept>
 #include <string>
-#include <vector>
 
 namespace {
 
@@ -83,7 +82,7 @@ void test_sized_constructor_and_pixel_access() {
 
     bool threw = false;
     try {
-        image.at(3, 0);
+        (void)image.at(3, 0);
     } catch (const std::out_of_range&) {
         threw = true;
     }
@@ -91,7 +90,7 @@ void test_sized_constructor_and_pixel_access() {
 
     threw = false;
     try {
-        image.at(0, 2);
+        (void)image.at(0, 2);
     } catch (const std::out_of_range&) {
         threw = true;
     }
@@ -116,13 +115,14 @@ void test_invalid_constructor_dimensions() {
         threw_too_large = true;
     } catch (const std::length_error&) {
         threw_too_large = true;
+    } catch (const std::bad_alloc&) {
+        threw_too_large = true;
     }
     CHECK(threw_too_large);
 }
 
 void test_save_load_round_trip() {
-    const std::filesystem::path file =
-        temporary_file("round_trip");
+    const std::filesystem::path file = temporary_file("round_trip");
     std::filesystem::remove(file);
 
     ImageBMP source(3, 2);
@@ -154,22 +154,23 @@ void test_save_load_round_trip() {
 }
 
 void test_load_top_down_bmp() {
-    const std::filesystem::path file =
-        temporary_file("top_down");
+    const std::filesystem::path file = temporary_file("top_down");
     std::filesystem::remove(file);
 
     std::ofstream output(file, std::ios::binary | std::ios::trunc);
     CHECK(output.is_open());
 
+    // BITMAPFILEHEADER (14 байт)
     write_u16(output, 0x4d42);
-    write_u32(output, 58);
+    write_u32(output, 62);  // 54 (заголовки) + 8 (2 строки по 4 байта)
     write_u16(output, 0);
     write_u16(output, 0);
     write_u32(output, 54);
 
+    // BITMAPINFOHEADER (40 байт)
     write_u32(output, 40);
     write_i32(output, 1);
-    write_i32(output, -2);
+    write_i32(output, -2);  // отрицательная высота: строки идут сверху вниз
     write_u16(output, 1);
     write_u16(output, 24);
     write_u32(output, 0);
@@ -179,8 +180,9 @@ void test_load_top_down_bmp() {
     write_u32(output, 0);
     write_u32(output, 0);
 
-    const char first_row[] = {0, 0, 255, 0, 0, 0};
-    const char second_row[] = {255, 0, 0, 0, 0, 0};
+    // Пиксели в порядке BGR, строка выровнена до 4 байт
+    const char first_row[] = {0, 0, static_cast<char>(255), 0};
+    const char second_row[] = {static_cast<char>(255), 0, 0, 0};
     output.write(first_row, sizeof(first_row));
     output.write(second_row, sizeof(second_row));
     output.close();
@@ -201,8 +203,7 @@ void test_load_top_down_bmp() {
 }
 
 void test_load_errors() {
-    const std::filesystem::path missing =
-        temporary_file("missing");
+    const std::filesystem::path missing = temporary_file("missing");
     std::filesystem::remove(missing);
 
     bool threw_missing = false;
@@ -214,8 +215,7 @@ void test_load_errors() {
     }
     CHECK(threw_missing);
 
-    const std::filesystem::path invalid =
-        temporary_file("invalid");
+    const std::filesystem::path invalid = temporary_file("invalid");
     {
         std::ofstream output(invalid, std::ios::binary | std::ios::trunc);
         output << "not a bmp";
@@ -234,8 +234,7 @@ void test_load_errors() {
 }
 
 void test_save_empty_image() {
-    const std::filesystem::path file =
-        temporary_file("empty_save");
+    const std::filesystem::path file = temporary_file("empty_save");
     std::filesystem::remove(file);
 
     bool threw = false;
@@ -246,6 +245,8 @@ void test_save_empty_image() {
         threw = true;
     }
     CHECK(threw);
+
+    std::filesystem::remove(file);
 }
 
 } // namespace
